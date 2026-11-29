@@ -85,8 +85,8 @@ int main(int argc, char *argv[])
 		fprintf(stderr, "\n**** issue **** PNG load failed: %s\n", stbi_failure_reason());
 		exit(EXIT_FAILURE);
 	}
-	if (channels != 3) {
-		fprintf(stderr, "\n**** issue **** expected RGB, got %d channels\n", channels);
+	if (channels != 3 && channels != 4) {
+		fprintf(stderr, "\n**** issue **** expected RGB/RGBA, got %d channels\n", channels);
 		stbi_image_free(pngData);
 		exit(EXIT_FAILURE);
 	}

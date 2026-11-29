@@ -60,8 +60,8 @@ int main(int argc, char *argv[])
 	}
 
 	// validate channels
-	if (channels != 3) {
-		fprintf(stderr, "\n**** issue **** expected 3 (RGB) channels, got %d\n", channels);
+	if (channels != 3 && channels != 4) {
+		fprintf(stderr, "\n**** issue **** expected RGB/RGBA, got %d channels\n", channels);
 		stbi_image_free(pngData);
 		exit(EXIT_FAILURE);
 	}
